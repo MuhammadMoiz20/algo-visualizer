@@ -1,2 +1,5 @@
 import React from 'react';
-export default function App() { return <h1>algo viz</h1>; }
+import SortView from './sorting/SortView';
+export default function App() {
+  return <div><h1>algo viz</h1><SortView /></div>;
+}
