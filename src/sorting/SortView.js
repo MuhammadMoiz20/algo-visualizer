@@ -5,6 +5,7 @@ import { bubbleSort } from './bubble';
 import { selectionSort } from './selection';
 import { insertionSort } from './insertion';
 import { mergeSort } from './merge';
+import { quickSort } from './quick';
 
 export default function SortView() {
   const canvasRef = useRef(null);
@@ -20,7 +21,7 @@ export default function SortView() {
   async function start() {
     setRunning(true);
     const ctx = canvasRef.current.getContext('2d');
-    const gen = ({ bubble: bubbleSort, selection: selectionSort, insertion: insertionSort, merge: mergeSort }[algo])(arr);
+    const gen = ({ bubble: bubbleSort, selection: selectionSort, insertion: insertionSort, merge: mergeSort, quick: quickSort }[algo])(arr);
     for (const step of gen) {
       drawBars(ctx, step.arr, step.highlight);
       await new Promise(r => setTimeout(r, 10));
@@ -36,6 +37,7 @@ export default function SortView() {
         <option value="selection">selection</option>
         <option value="insertion">insertion</option>
         <option value="merge">merge</option>
+        <option value="quick">quick</option>
       </select>
       <button onClick={start} disabled={running}>sort</button>
       <canvas ref={canvasRef} width={800} height={320} style={{border:'1px solid #ccc', display:'block'}} />
