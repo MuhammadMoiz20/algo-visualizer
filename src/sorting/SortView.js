@@ -12,6 +12,7 @@ export default function SortView() {
   const [arr, setArr] = useState(() => randomArray(50));
   const [running, setRunning] = useState(false);
   const [algo, setAlgo] = useState('bubble');
+  const [speed, setSpeed] = useState(10);
 
   useEffect(() => {
     const ctx = canvasRef.current.getContext('2d');
@@ -24,7 +25,7 @@ export default function SortView() {
     const gen = ({ bubble: bubbleSort, selection: selectionSort, insertion: insertionSort, merge: mergeSort, quick: quickSort }[algo])(arr);
     for (const step of gen) {
       drawBars(ctx, step.arr, step.highlight);
-      await new Promise(r => setTimeout(r, 10));
+      await new Promise(r => setTimeout(r, speed));
     }
     setRunning(false);
   }
@@ -40,6 +41,7 @@ export default function SortView() {
         <option value="quick">quick</option>
       </select>
       <button onClick={start} disabled={running}>sort</button>
+      <label>speed <input type="range" min="0" max="100" value={speed} onChange={e => setSpeed(+e.target.value)} /></label>
       <canvas ref={canvasRef} width={800} height={320} style={{border:'1px solid #ccc', display:'block'}} />
     </div>
   );
