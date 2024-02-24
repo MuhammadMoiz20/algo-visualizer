@@ -10,9 +10,11 @@ import { quickSort } from './quick';
 export default function SortView() {
   const canvasRef = useRef(null);
   const [arr, setArr] = useState(() => randomArray(50));
+  useEffect(() => setArr(randomArray(size)), [size]);
   const [running, setRunning] = useState(false);
   const [algo, setAlgo] = useState('bubble');
   const [speed, setSpeed] = useState(10);
+  const [size, setSize] = useState(50);
 
   useEffect(() => {
     const ctx = canvasRef.current.getContext('2d');
@@ -32,7 +34,8 @@ export default function SortView() {
 
   return (
     <div>
-      <button onClick={() => setArr(randomArray(50))} disabled={running}>shuffle</button>
+      <button onClick={() => setArr(randomArray(size))} disabled={running}>shuffle</button>
+      <label>size <input type="range" min="10" max="200" value={size} onChange={e => setSize(+e.target.value)} disabled={running} /></label>
       <select value={algo} onChange={e => setAlgo(e.target.value)} disabled={running}>
         <option value="bubble">bubble</option>
         <option value="selection">selection</option>
