@@ -6,16 +6,19 @@ import { selectionSort } from './selection';
 import { insertionSort } from './insertion';
 import { mergeSort } from './merge';
 import { quickSort } from './quick';
+import Toolbar from './Toolbar';
+
+const ALGOS = { bubble: bubbleSort, selection: selectionSort, insertion: insertionSort, merge: mergeSort, quick: quickSort };
 
 export default function SortView() {
   const canvasRef = useRef(null);
+  const [size, setSize] = useState(50);
   const [arr, setArr] = useState(() => randomArray(50));
-  useEffect(() => setArr(randomArray(size)), [size]);
   const [running, setRunning] = useState(false);
   const [algo, setAlgo] = useState('bubble');
   const [speed, setSpeed] = useState(10);
-  const [size, setSize] = useState(50);
 
+  useEffect(() => setArr(randomArray(size)), [size]);
   useEffect(() => {
     const ctx = canvasRef.current.getContext('2d');
     drawBars(ctx, arr);
@@ -24,8 +27,7 @@ export default function SortView() {
   async function start() {
     setRunning(true);
     const ctx = canvasRef.current.getContext('2d');
-    const gen = ({ bubble: bubbleSort, selection: selectionSort, insertion: insertionSort, merge: mergeSort, quick: quickSort }[algo])(arr);
-    for (const step of gen) {
+    for (const step of ALGOS[algo](arr)) {
       drawBars(ctx, step.arr, step.highlight);
       await new Promise(r => setTimeout(r, speed));
     }
@@ -34,18 +36,8 @@ export default function SortView() {
 
   return (
     <div>
-      <button onClick={() => setArr(randomArray(size))} disabled={running}>shuffle</button>
-      <label>size <input type="range" min="10" max="200" value={size} onChange={e => setSize(+e.target.value)} disabled={running} /></label>
-      <select value={algo} onChange={e => setAlgo(e.target.value)} disabled={running}>
-        <option value="bubble">bubble</option>
-        <option value="selection">selection</option>
-        <option value="insertion">insertion</option>
-        <option value="merge">merge</option>
-        <option value="quick">quick</option>
-      </select>
-      <button onClick={start} disabled={running}>sort</button>
-      <label>speed <input type="range" min="0" max="100" value={speed} onChange={e => setSpeed(+e.target.value)} /></label>
-      <canvas ref={canvasRef} width={800} height={320} style={{border:'1px solid #ccc', display:'block'}} />
+      <Toolbar size={size} setSize={setSize} speed={speed} setSpeed={setSpeed} algo={algo} setAlgo={setAlgo} onShuffle={() => setArr(randomArray(size))} onStart={start} running={running} />
+      <canvas ref={canvasRef} width={900} height={360} style={{border:'1px solid #ccc', display:'block'}} />
     </div>
   );
 }
