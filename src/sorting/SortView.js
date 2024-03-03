@@ -29,10 +29,15 @@ export default function SortView() {
     setRunning(true);
     const t0 = performance.now();
     const ctx = canvasRef.current.getContext('2d');
+    let lastArr = arr;
     for (const step of ALGOS[algo](arr)) {
+      lastArr = step.arr;
       drawBars(ctx, step.arr, step.highlight);
       await new Promise(r => setTimeout(r, speed));
     }
+    const finalHi = {};
+    for (let i = 0; i < lastArr.length; i++) finalHi[i] = '#0c0';
+    drawBars(ctx, lastArr, finalHi);
     setRunning(false);
     setElapsed(performance.now() - t0);
   }
