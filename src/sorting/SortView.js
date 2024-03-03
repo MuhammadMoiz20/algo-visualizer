@@ -17,6 +17,7 @@ export default function SortView() {
   const [running, setRunning] = useState(false);
   const [algo, setAlgo] = useState('bubble');
   const [speed, setSpeed] = useState(10);
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => setArr(randomArray(size)), [size]);
   useEffect(() => {
@@ -26,17 +27,20 @@ export default function SortView() {
 
   async function start() {
     setRunning(true);
+    const t0 = performance.now();
     const ctx = canvasRef.current.getContext('2d');
     for (const step of ALGOS[algo](arr)) {
       drawBars(ctx, step.arr, step.highlight);
       await new Promise(r => setTimeout(r, speed));
     }
     setRunning(false);
+    setElapsed(performance.now() - t0);
   }
 
   return (
     <div>
       <Toolbar size={size} setSize={setSize} speed={speed} setSpeed={setSpeed} algo={algo} setAlgo={setAlgo} onShuffle={() => setArr(randomArray(size))} onStart={start} running={running} />
+      <div>elapsed: {elapsed.toFixed(0)} ms</div>
       <canvas ref={canvasRef} width={900} height={360} style={{border:'1px solid #ccc', display:'block'}} />
     </div>
   );
