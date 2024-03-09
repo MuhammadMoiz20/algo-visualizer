@@ -6,6 +6,8 @@ const ROWS = 20, COLS = 40;
 export default function PathView() {
   const [grid, setGrid] = useState(() => makeGrid(ROWS, COLS));
   const [drag, setDrag] = useState(false);
+  const start = { r: 5, c: 5 };
+  const end = { r: 14, c: 34 };
 
   function toggleWall(r, c) {
     setGrid(prev => prev.map((row, ri) => row.map((cell, ci) =>
@@ -20,7 +22,7 @@ export default function PathView() {
           {row.map(cell => (
             <div
               key={cell.c}
-              className={'cell ' + (cell.wall ? 'wall' : '') + (cell.visited ? ' visited' : '') + (cell.path ? ' path' : '')}
+              className={'cell ' + (cell.wall ? 'wall' : '') + (cell.visited ? ' visited' : '') + (cell.path ? ' path' : '') + (cell.r === start.r && cell.c === start.c ? ' start' : '') + (cell.r === end.r && cell.c === end.c ? ' end' : '')}
               onMouseDown={() => { setDrag(true); toggleWall(cell.r, cell.c); }}
               onMouseEnter={() => drag && toggleWall(cell.r, cell.c)}
             />
