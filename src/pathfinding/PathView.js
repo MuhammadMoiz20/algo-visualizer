@@ -1,3 +1,4 @@
+import { bfs } from './bfs';
 import React, { useState } from 'react';
 import { makeGrid } from './grid';
 
@@ -15,8 +16,20 @@ export default function PathView() {
     )));
   }
 
+  async function run() {
+    const gen = bfs(grid, start, end);
+    const next = grid.map(row => row.map(c => ({ ...c, visited: false, path: false })));
+    for (const step of gen) {
+      next[step.cell.r][step.cell.c][step.type === 'visit' ? 'visited' : 'path'] = true;
+      setGrid(next.map(r => r.map(c => ({ ...c }))));
+      await new Promise(r => setTimeout(r, 10));
+    }
+  }
+
   return (
-    <div className="grid" onMouseUp={() => setDrag(false)}>
+    <div>
+      <button onClick={run}>bfs</button>
+      <div className="grid" onMouseUp={() => setDrag(false)}>
       {grid.map((row, r) => (
         <div key={r} className="row">
           {row.map(cell => (
@@ -29,6 +42,7 @@ export default function PathView() {
           ))}
         </div>
       ))}
+      </div>
     </div>
   );
 }
