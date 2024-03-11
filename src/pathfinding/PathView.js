@@ -1,4 +1,5 @@
 import { bfs } from './bfs';
+import { dfs } from './dfs';
 import React, { useState } from 'react';
 import { makeGrid } from './grid';
 
@@ -7,6 +8,7 @@ const ROWS = 20, COLS = 40;
 export default function PathView() {
   const [grid, setGrid] = useState(() => makeGrid(ROWS, COLS));
   const [drag, setDrag] = useState(false);
+  const [pathAlgo, setPathAlgo] = useState('bfs');
   const start = { r: 5, c: 5 };
   const end = { r: 14, c: 34 };
 
@@ -17,7 +19,7 @@ export default function PathView() {
   }
 
   async function run() {
-    const gen = bfs(grid, start, end);
+    const gen = pathAlgo === 'bfs' ? bfs(grid, start, end) : dfs(grid, start, end);
     const next = grid.map(row => row.map(c => ({ ...c, visited: false, path: false })));
     for (const step of gen) {
       next[step.cell.r][step.cell.c][step.type === 'visit' ? 'visited' : 'path'] = true;
@@ -28,7 +30,11 @@ export default function PathView() {
 
   return (
     <div>
-      <button onClick={run}>bfs</button>
+      <select value={pathAlgo} onChange={e => setPathAlgo(e.target.value)}>
+        <option value="bfs">bfs</option>
+        <option value="dfs">dfs</option>
+      </select>
+      <button onClick={run}>run</button>
       <div className="grid" onMouseUp={() => setDrag(false)}>
       {grid.map((row, r) => (
         <div key={r} className="row">
