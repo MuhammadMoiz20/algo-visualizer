@@ -1,6 +1,7 @@
 import { bfs } from './bfs';
 import { dfs } from './dfs';
 import { dijkstra } from './dijkstra';
+import { astar } from './astar';
 import React, { useState } from 'react';
 import { makeGrid } from './grid';
 
@@ -20,7 +21,7 @@ export default function PathView() {
   }
 
   async function run() {
-    const gen = ({ bfs, dfs, dijkstra }[pathAlgo])(grid, start, end);
+    const gen = ({ bfs, dfs, dijkstra, astar }[pathAlgo])(grid, start, end);
     const next = grid.map(row => row.map(c => ({ ...c, visited: false, path: false })));
     for (const step of gen) {
       next[step.cell.r][step.cell.c][step.type === 'visit' ? 'visited' : 'path'] = true;
@@ -35,6 +36,7 @@ export default function PathView() {
         <option value="bfs">bfs</option>
         <option value="dfs">dfs</option>
         <option value="dijkstra">dijkstra</option>
+        <option value="astar">a*</option>
       </select>
       <button onClick={run}>run</button>
       <div className="grid" onMouseUp={() => setDrag(false)}>
