@@ -3,7 +3,7 @@ body { font-family: sans-serif; padding: 20px; }
 .row { display: flex; }
 .cell { width: 18px; height: 18px; border: 1px solid #eee; }
 .cell.wall { background: #333; }
-.cell.visited { background: #9cf; }
-.cell.path { background: #fa0; }
+.cell.visited { background: #a5d8ff; }
+.cell.path { background: #ffb84d; }
 .cell.start { background: #0c0; }
 .cell.end { background: #e44; }
