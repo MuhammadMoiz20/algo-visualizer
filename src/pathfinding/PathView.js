@@ -2,6 +2,7 @@ import { bfs } from './bfs';
 import { dfs } from './dfs';
 import { dijkstra } from './dijkstra';
 import { astar } from './astar';
+import { recursiveMaze } from './maze';
 import React, { useState } from 'react';
 import { makeGrid } from './grid';
 
@@ -39,6 +40,8 @@ export default function PathView() {
         <option value="astar">a*</option>
       </select>
       <button onClick={run}>run</button>
+      <button onClick={() => setGrid(recursiveMaze(ROWS, COLS))}>maze</button>
+      <button onClick={() => setGrid(makeGrid(ROWS, COLS))}>clear</button>
       <div className="grid" onMouseUp={() => setDrag(false)}>
       {grid.map((row, r) => (
         <div key={r} className="row">
