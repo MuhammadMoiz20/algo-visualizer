@@ -12,6 +12,7 @@ export default function PathView() {
   const [grid, setGrid] = useState(() => makeGrid(ROWS, COLS));
   const [drag, setDrag] = useState(false);
   const [pathAlgo, setPathAlgo] = useState('bfs');
+  const [visited, setVisited] = useState(0);
   const start = { r: 5, c: 5 };
   const end = { r: 14, c: 34 };
 
@@ -22,13 +23,16 @@ export default function PathView() {
   }
 
   async function run() {
+    let count = 0;
     const gen = ({ bfs, dfs, dijkstra, astar }[pathAlgo])(grid, start, end);
     const next = grid.map(row => row.map(c => ({ ...c, visited: false, path: false })));
     for (const step of gen) {
       next[step.cell.r][step.cell.c][step.type === 'visit' ? 'visited' : 'path'] = true;
+      if (step.type === 'visit') count++;
       setGrid(next.map(r => r.map(c => ({ ...c }))));
       await new Promise(r => requestAnimationFrame(r));
     }
+    setVisited(count);
   }
 
   return (
@@ -42,6 +46,7 @@ export default function PathView() {
       <button onClick={run}>run</button>
       <button onClick={() => setGrid(recursiveMaze(ROWS, COLS))}>maze</button>
       <button onClick={() => setGrid(makeGrid(ROWS, COLS))}>clear</button>
+      <span style={{marginLeft:8}}>visited: {visited}</span>
       <div className="grid" onMouseUp={() => setDrag(false)}>
       {grid.map((row, r) => (
         <div key={r} className="row">
