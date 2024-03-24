@@ -29,6 +29,8 @@ export default function PathView() {
     for (const step of gen) {
       next[step.cell.r][step.cell.c][step.type === 'visit' ? 'visited' : 'path'] = true;
       if (step.type === 'visit') count++;
+      // small delay batching for speed
+
       setGrid(next.map(r => r.map(c => ({ ...c }))));
       await new Promise(r => requestAnimationFrame(r));
     }
