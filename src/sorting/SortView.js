@@ -38,7 +38,7 @@ export default function SortView() {
 
   return (
     <div>
-      <Toolbar size={size} setSize={setSize} speed={speed} setSpeed={setSpeed} algo={algo} setAlgo={setAlgo} onShuffle={() => setArr(randomArray(size))} onStart={start} running={running} />
+      <Toolbar size={size} setSize={setSize} speed={speed} setSpeed={setSpeed} algo={algo} setAlgo={setAlgo} onShuffle={() => { setArr(randomArray(size)); setElapsed(0); }} onStart={start} running={running} />
       <div>elapsed: {elapsed.toFixed(0)} ms</div>
       <div style={{fontSize:12, color:'#666', margin:'4px 0'}}>{algo}</div>
       <canvas ref={canvasRef} width={900} height={360} style={{border:'1px solid #ccc', display:'block'}} />
