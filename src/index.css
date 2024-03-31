@@ -1,12 +1,14 @@
 body { font-family: sans-serif; padding: 20px; }
+
 .toolbar > * { margin-right: 6px; }
+.toolbar { margin-bottom: 8px; }
+
 .row { display: flex; }
+.grid { display: inline-block; margin-top: 10px; }
+
 .cell { width: 20px; height: 20px; border: 1px solid #eee; }
 .cell.wall { background: #333; }
 .cell.visited { background: #a5d8ff; }
 .cell.path { background: #ffb84d; }
 .cell.start { background: #0c0; }
 .cell.end { background: #e44; }
-
-.grid { display: inline-block; margin-top: 10px; }
-.toolbar { margin-bottom: 8px; }
