@@ -12,6 +12,7 @@ export default function App() {
         <button onClick={() => setTab('path')}>pathfinding</button>
       </nav>
       {tab === 'sort' ? <SortView /> : <PathView />}
+      <footer style={{marginTop:20, fontSize:12, color:'#888'}}>built for fun</footer>
     </div>
   );
 }
